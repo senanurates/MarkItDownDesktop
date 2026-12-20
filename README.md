@@ -4,7 +4,30 @@
 
 PDF, Word, PowerPoint, Excel ve daha birçok belgeyi tek tıkla **Markdown**'a çevirir. Böylece belgeleri Claude, ChatGPT gibi dil modellerine çok daha az token harcayarak yükleyebilirsiniz.
 
+[![Son sürüm](https://img.shields.io/github/v/release/senanurates/MarkItDownDesktop?label=s%C3%BCr%C3%BCm&color=6d4dec)](https://github.com/senanurates/MarkItDownDesktop/releases/latest)
+[![Lisans](https://img.shields.io/github/license/senanurates/MarkItDownDesktop?label=lisans&color=6d4dec)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows-6d4dec)
+
 ![MarkItDown Desktop ekran görüntüsü](docs/ekran-goruntusu.png)
+
+## ⬇️ İndir
+
+**[Son sürümü indir (MarkItDownDesktop.exe)](https://github.com/senanurates/MarkItDownDesktop/releases/latest)**
+
+Tek dosyadır, kurulum gerektirmez ve .NET içinde gömülü gelir. İndirip çift tıklamanız yeterli.
+
+> Uygulama dijital olarak imzalı olmadığı için Windows ilk açılışta *"Windows bilgisayarınızı korudu"* uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile açabilirsiniz.
+
+## Gereksinimler
+
+- Windows 10 / 11
+- Python 3.10+ ve MarkItDown:
+
+```bash
+pip install "markitdown[all]"
+```
+
+Uygulama açıldığında sağ üstteki rozet **"MarkItDown hazır"** gösteriyorsa her şey yolundadır.
 
 ## Özellikler
 
@@ -18,31 +41,29 @@ PDF, Word, PowerPoint, Excel ve daha birçok belgeyi tek tıkla **Markdown**'a �
 - ⚠️ Taranmış (metin içermeyen) PDF'leri algılayıp uyarma
 - ⌨️ Kısayollar: `Ctrl+O` dosya ekle, `Ctrl+S` kaydet, `Ctrl+C` kopyala, `Enter` önizle, `Delete` listeden kaldır
 
-## Gereksinimler
-
-- Windows 10 / 11
-- [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)
-- Python 3.10+ ve MarkItDown:
-
-```bash
-pip install "markitdown[all]"
-```
-
 ## Kullanım
 
-1. Uygulamayı açın. Sağ üstteki rozet **"MarkItDown hazır"** göstermelidir.
+1. Uygulamayı açın.
 2. Dosyaları kesikli çizgili alana sürükleyip bırakın ya da **Ekle** ile seçin.
 3. **Dönüştür**'e basın.
 4. Hazır olan dosyayı **Önizle**, **Kopyala** ya da **Kaydet…** ile kullanın.
 
 Dönüştürme sonucu diske otomatik yazılmaz; yalnızca siz kaydettiğinizde, seçtiğiniz konuma kaydedilir.
 
-## Derleme
+## Kaynak koddan derleme
+
+Kaynak koddan derlemek için ek olarak [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) gerekir.
 
 ```bash
 git clone https://github.com/senanurates/MarkItDownDesktop.git
 cd MarkItDownDesktop
 dotnet run
+```
+
+Tek dosyalık `.exe` üretmek için:
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o bin\Yayin
 ```
 
 ## Proje yapısı
